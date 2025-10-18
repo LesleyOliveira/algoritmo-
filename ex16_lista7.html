@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <h1>Um elefante, incomoda muita gente...</h1>
+
+    <span>Insira a quantidade de elefantes:</span>
+    <input type="text" id="input_elefante"><br>
+    
+    <button onclick="Atazanar()">Atazanar a médium</button>
+
+    <div id="div_mensagem"></div>
+
+</body>
+</html>
+
+<script>
+
+    function Atazanar(){
+
+        var qtdElefante = Number(input_elefante.value)
+        var qtdRepetido = "";
+        // var contFinal = 0;
+        var cont = 2;
+        div_mensagem.innerHTML = "";
+
+        while (cont <= qtdElefante){
+            var primeiraParte = '1 elefante incomoda muita gente!';
+
+
+            var incomodo = "";
+            var contFinal = 0;
+
+            while(contFinal < cont){
+
+                if(contFinal > 0 ){
+                    incomodo = incomodo + ", incomodam"
+                }else{
+                    incomodo = incomodo + "incomodam";
+                }
+
+                contFinal = contFinal + 1;
+            }
+            var elefanteN = cont + "elefantes, " + incomodo + ", muito mais!";
+            qtdRepetido = `${qtdRepetido} ${primeiraParte} <br>`;
+            qtdRepetido = `${qtdRepetido} ${elefanteN} <br> <br>`;
+
+            cont = cont + 1;
+        }
+
+            div_mensagem.innerHTML = qtdRepetido;
+
+
+    }
+
+
+</script>

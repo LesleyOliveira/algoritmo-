@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    numero
+    <input type="text" id="input_num">
+    frase
+    <input type="text" id="input_frase">
+    <button onclick="papagaiar()">papagaiar</button>
+    <div id="div_mensagem"></div>
+</body>
+</html>
+
+<script>
+
+function papagaiar(){
+
+var numero = Number(input_num.value);
+var frase = input_frase.value;
+var cont = 1
+var fraseCres = "";
+
+div_mensagem.innerHTML = "";
+
+while(cont <= numero){
+    fraseCres += `${frase}`
+    var mensagem = `${cont} - ${fraseCres}`
+
+    div_mensagem.innerHTML += `${mensagem} <br>`
+    cont++;
+}
+
+}
+
+
+
+</script>

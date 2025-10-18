@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Tabuada Colorida</h1>
+    <span>Tabuada do:</span>
+    <input type="text" id="input_tabuada"> <br>
+    <span>Até que número a tabuada deve ser construída</span>
+    <input type="text" id="input_limite"> <br>
+    <button onclick="Tabuada()">Ver Tabuada</button>
+
+    <div id="div_mensagem"></div>
+</body>
+</html>
+<script>
+
+  function Tabuada(){
+    var tabuada = Number(input_tabuada.value)
+    var limite = Number(input_limite.value)
+    var cont = 1;
+
+    div_mensagem.innerHTML = "";
+
+    if(tabuada < 2 || tabuada > 9 ){
+        div_mensagem.innerHTML = "A tabuada deve ser de 2 a 9"
+    }else{
+
+        while(cont <= limite){
+            var resultado = tabuada * cont;
+            var corTabuada;
+
+            if(cont % 2 == 0){
+                corTabuada = "blue";
+            }else {
+                corTabuada = "red"
+            }
+
+            var tabuadaColorida = `<p style="color: ${corTabuada}">  ${tabuada} x ${cont} = ${resultado} <br>`
+            div_mensagem.innerHTML += tabuadaColorida;
+            cont++;
+        }
+
+
+    }
+
+
+
+    }
+
+
+
+</script>

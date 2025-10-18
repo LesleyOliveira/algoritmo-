@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+ <h1 style="color: rgb(177, 0, 88);">Números Primos</h1>  
+ <span>Insira um número:</span> 
+ <input type="text" id="input_numero">
+
+ <button onclick="Analisar()">Ver divisores</button>
+ <div id="div_mensagem"></div>
+</body>
+</html>
+
+<script>
+
+    function Analisar(){
+
+        var numero = Number(input_numero.value)
+        var cont = 1;
+        var resultado = "";
+        var contFinal = 0;
+
+        div_mensagem.innerHTML = "";
+
+        resultado += `Os divisores do número ${numero} é: <br>`
+
+        while(cont <= numero){
+            if(numero % cont == 0){
+                resultado += `${cont} <br>`;
+
+                contFinal = contFinal + 1
+            }
+        cont = cont + 1;
+        }
+          if(contFinal == 2){
+            resultado += `O numero ${numero} é um numero primo!!`
+          }
+
+          div_mensagem.innerHTML = `${resultado}`
+    }
+
+
+</script>

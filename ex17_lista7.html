@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <h1 style="color: red;">Divisibilidade  </h1>
+    <span>Insira o inicio do intervalo</span>
+    <input type="text" id="input_intInicio"> <br>
+     <span>Insira o fim do intervalo</span>
+    <input type="text" id="input_intFim"> <br>
+    <span>Insira o numero para fazer o teste entre 3 e 13</span>
+    <input type="text" id="input_divisor"> <br>
+
+    <button onclick="Divisivel()">Divisivel</button>
+    <div id="div_mensagem"></div>
+</body>
+</html>
+
+<script>
+    function Divisivel(){
+         
+        var inicio = Number(input_intInicio.value);
+        var fim = Number(input_intFim.value)
+        var divisor = Number(input_divisor.value);
+        var cont = inicio;
+        var resultado = "";
+        div_mensagem.innerHTML = "";
+
+        while(cont <= fim){
+            if(cont % divisor != 0){
+                resultado += `${cont} <br>`
+            }
+            cont = cont + 1
+        }
+
+            if(resultado == ""){
+                div_mensagem.innerHTML = `TOdos os números no intervalo são divisiveis por ${divisor}`
+            }else{
+                div_mensagem.innerHTML = resultado;
+            }
+
+
+    }
+
+
+
+</script>

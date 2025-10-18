@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Treino de Musculação</h1>
+    <span>Quantos dias você frequenta a academia?</span>
+    <input type="text" id="input_frequencia"> <br>
+
+    <button onclick="Frequencia()">Exibir rotina mensal</button>
+    <div id="div_mensagem"></div>
+</body>
+</html>
+
+<script>
+    var mes = 30;
+
+    function Frequencia(){
+
+        var frequencia = Number(input_frequencia.value)
+        var resultado = "";
+        var cont = 1;
+        var rotinaMusculacao = "";
+
+        div_mensagem.innerHTML = "";
+
+        while(cont <= mes){
+        var atividadeUsuario = "Comer, dormir etc";
+
+        if((cont - 1) % frequencia == 0){
+            atividadeUsuario = "Musculação"
+        }
+        var fraseFinal = `Dia ${cont}  ${atividadeUsuario}`;
+
+        rotinaMusculacao += ` ${fraseFinal} <br>`
+
+        cont = cont + 1;
+
+    }
+
+    div_mensagem.innerHTML = rotinaMusculacao;
+    }
+
+
+
+</script>

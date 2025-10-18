@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <h1>É tri/penta!</h1>
+
+    <span>Insira o primeiro número do intervalo:</span>
+    <input type="text" id="input_numero1"> <br>
+    <span>Insira o ultimo número do intervalo</span>
+    <input type="text" id="input_ultimoNum"> <br>
+
+    <button onclick="Analise()">Curto 3 e 5!</button>
+
+    <div id="div_mensagem"></div>
+
+</body>
+
+</html>
+
+<script>
+
+    function Analise() {
+
+        var numero1 = Number(input_numero1.value);
+        var fim = Number(input_ultimoNum.value);
+        var cont = numero1;
+        var resultado = "";
+
+        div_mensagem.innerHTML = "";
+
+        while(cont <= fim){
+            var mensagem = "";
+            var mult3 = (cont % 3 == 0)
+            var mult5 = (cont % 5 == 0)
+
+            if(mult3 && mult5){
+                mensagem = "É TRI! É PENTA!"
+            }else if(mult3){
+                mensagem = "É TRI!"
+            }else if(mult5){
+                mensagem = "É PENTA!"
+            }else{
+                mensagem = cont;
+            }
+            resultado += `${mensagem} <br>`;
+            cont++;
+
+        }
+
+        div_mensagem.innerHTML = resultado;
+    }
+
+
+</script>

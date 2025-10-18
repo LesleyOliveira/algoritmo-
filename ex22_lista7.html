@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Contagem Simples</h1>
+    <span>Insira o limite inferior:</span>
+    <input type="text" id="input_inferior"> <br>
+    <span>Insira o limite superior:</span>
+    <input type="text" id="input_superior"> <br>
+    <span>Insira o numero para testar a divisibilidade</span>
+    <input type="text" id="input_divisibilidade">
+
+    <button onclick="Conta()">Contar</button>
+    <div id="div_mensagem"></div>
+</body>
+</html>
+
+<script>
+
+    function Conta(){
+
+        var numeroInferior = Number(input_inferior.value)
+        var numeroSuperior = Number(input_superior.value)
+        var numeroDivisivel = Number(input_divisibilidade.value)
+        var erro = false;
+        var fraseErro = "";
+        var resultado = "";
+        var cont = numeroInferior;
+        var soma = 0;
+        var qtdTotal = 0;
+        var menor = 999;
+        var maior = -999;
+        var valorMedia = 0;
+        div_mensagem.innerHTML = "";
+
+        if(numeroInferior <= 1){
+          fraseErro = `O limite inferior tem que ser maior que 1!!`;
+          erro = true;
+        } else if(numeroInferior >= 100 || numeroSuperior <= numeroInferior){
+          fraseErro = "O limite superior tem que menor que 100 e maior que o limite inferior ";
+            erro = true;
+        } else if(numeroDivisivel < 3 || numeroDivisivel > 10){
+          fraseErro = "Para testar divisibilidade tem que estar entre 3 e 10!";
+          erro = true;
+        }
+
+        if(erro == true){
+            div_mensagem.innerHTML = `Falhou na validação ${fraseErro}`
+        }
+
+        if(erro == false){
+            var listaDivisores = "";
+
+            var primeiroD = true;
+
+            while(cont <= numeroSuperior){
+                if(cont % numeroDivisivel == 0){
+                    if(primeiroD == false){
+                        listaDivisores += ", ";
+                    }
+                    listaDivisores += cont;
+                    primeiroD = false;
+
+                    soma += cont;
+                    qtdTotal += 1;
+
+                    if(cont > maior){
+                        maior = cont;
+                    }
+
+                    if(cont < menor){
+                        menor = cont;
+                    }
+
+                }
+                cont +=  1;
+            }
+
+            if(qtdTotal  > 0){
+                valorMedia = soma / qtdTotal;
+            }
+
+            resultado += `Os número divisivel ${numeroDivisivel} <br> <br>`
+            resultado += `A quantidade total dos números: ${qtdTotal} <br>`
+            resultado += `A soma dos números que foram exibidos ${soma} <br>`
+            resultado += `A média dos números: ${valorMedia.toFixed(2)} <br> <br>`
+
+            if(qtdTotal > 0){
+                resultado += `O maior número é ${maior} <br>`;
+                resultado += `O menor número é ${menor} <br>`;
+            }else{
+                resultado += `Não foi encontrado nenhum número divisivel!`;
+            }
+        
+            div_mensagem.innerHTML = resultado;
+
+        }
+
+    }
+
+
+
+</script>

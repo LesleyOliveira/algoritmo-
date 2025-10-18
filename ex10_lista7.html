@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Pares no Intervalo  </h1>
+
+    <span>Informe o inicio do intervalo:</span>
+    <input type="text" id="input_inicio"> <br>
+
+    <span>Informe o final do intervalo:</span>
+    <input type="text" id="input_final"> <br>
+
+    <button onclick="Pares()">S2 Pares</button>
+    <div id="div_mensagem"></div>
+</body>
+</html>
+
+<script>
+
+    function Pares(){
+
+        var inicio = Number(input_inicio.value);
+        var fim = Number(input_final.value);
+        var cont = inicio;
+
+        div_mensagem.innerHTML = "";
+
+        if(inicio >= fim){
+            div_mensagem.innerHTML = "O valor do seu inicio tem que ser menor que o valor do fim"
+        }
+
+        if(inicio < fim){
+            while(cont <= fim){
+                if(cont % 2 == 0){
+                    div_mensagem.innerHTML += `${cont} <br>`
+                }
+                cont++;
+            }
+
+        }
+
+    }
+
+
+
+</script>

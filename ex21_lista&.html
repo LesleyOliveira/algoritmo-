@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1> Divisibilidade</h1>
+    <span>Insira um numero positivo:</span>
+    <input type="text" id="input_numeroPositivo">
+
+    <span>Insira um segundo numero:</span>
+    <input type="text" id="input_numero2">
+
+    <button onclick="SOMAR()">Somar números</button>
+    <div id="div_mensagem"></div>
+</body>
+</html>
+
+<script>
+
+    function SOMAR(){
+        var numero= Number(input_numeroPositivo.value)
+        var numeroDivisor = Number(input_numero2.value)
+        var resultado = "";
+        var somaT = 0;
+        var cont = 1;
+        var erro = false;
+        
+        div_mensagem.innerHTML = "";
+
+        if(erro == true){
+            div_mensagem.innerHTML = `O número deve ser entre 1 e o numero ${numero}`
+        }
+
+        if(erro == false){
+
+            while (cont <= numero){
+                if(cont % numeroDivisor == 0){
+
+                    resultado += `${cont} <br>`
+                    somaT = somaT + cont;
+                }
+
+                cont = cont + 1
+            }
+            var frase = `A soma dos múltiplos é: ${somaT}`
+            div_mensagem.innerHTML += `${resultado} <br> ${frase}`
+        }
+
+
+    }
+
+
+</script>
